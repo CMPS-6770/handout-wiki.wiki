@@ -7,13 +7,13 @@ condition variables, and a priority-based scheduler. Having completed
 this assignment, you should be able to write multi-threaded applications
 using your package instead of, say, *pthreads*. 
 
-Download the stencil [here](https://classroom.github.com/a/4huzJJ12).
+Download the stencil [here](https://classroom.github.com/a/pv1-N9TB).
 
 If this is your first time installing a Github Classroom assignment, or you need a refresher, please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you through how to get setup with Git and install an assignment. 
 
 Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Developing Locally Guide|Developing Locally Guide]] for more details. 
 
-Be sure to make commits frequently so you won’t lose your work! This project is due on **Feb 7th at 11:59 PM ET**. 
+Be sure to make commits frequently so you won’t lose your work! This project is due on **Feb 1st at 11:59 PM CT**. 
 
 Background
 ==========
