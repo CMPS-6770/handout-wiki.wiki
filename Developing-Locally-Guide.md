@@ -49,7 +49,7 @@ To get this working:
 * For Mac, this will be [XQuartz](https://www.xquartz.org/).
 * For Windows, this will be [PuTTY](https://www.putty.org/) and [MobaXTerm](https://mobaxterm.mobatek.net/).
 2. Clone your assignment repository from GitHub Classroom onto your computer and `cd` into the directory.
-3. Follow the instructions to [setup Vagrant here](https://docs.google.com/document/d/1smtXZF_3lgogzD4JJzcsmnHJaxJcw2w9UDjidpJNKRM/edit#heading=h.dgsllnq0w6fa)—provided from cs33.
+3. Follow the instructions to [setup Vagrant here](https://www.freecodecamp.org/news/create-and-manage-virtual-machines-with-vagrant/).
 
 Please use the Vagrantfile in the assignment stencil or the one below, instead of the one provided in the guide. 
 ```
