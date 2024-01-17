@@ -4,7 +4,6 @@ Welcome to the handout wiki!
 1. [[Developing Locally Guide]] 
 2. [[Github and Gradescope]]
 
-**Assignments**
 ### Introduction  
 * [[Weenix Operating System]]
 * [[Project Management]]
