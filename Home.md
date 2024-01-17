@@ -4,26 +4,20 @@ Welcome to the handout wiki!
 1. [[Developing Locally Guide]] 
 2. [[Github and Gradescope]]
 
-**Assignments for CS1670, CS1690, and CS2670:**
-1. [[uthreads]]
-2. [[mthreads]]
-
-**Assignments for CS1670 only:**
-1.  [[Virtual File System|Virtual File System]]
-2.  [[System V File System]]
-
-**Assignments for CS1690 and CS2670:**
+**Assignments**
 ### Introduction  
 * [[Weenix Operating System]]
 * [[Project Management]]
 * [[Getting Started with Weenix]]
 
 ### Assignments
-1.  [[Processes and Threads]]
-2.  [[Drivers]]
-3.  [[Virtual File System]]
-4.  [[System V File System]]
-5.  [[VM]]
+1.  [[uthreads]]
+2.  [[Processes and Threads]]
+3.  [[mthreads]]
+4.  [[Drivers]]
+5.  [[Virtual File System]]
+6.  [[System V File System]]
+7.  [[VM]]
 
 ### Appendices
 
