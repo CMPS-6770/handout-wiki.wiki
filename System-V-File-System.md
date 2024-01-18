@@ -17,7 +17,7 @@ Normally: `./weenix -n`
 
 With GDB: `./weenix -d gdb`
 
-For more info see: [[Getting Started With Weenix|Getting-Started-with-Weenix]].
+For more info see: [[Getting Started with Weenix]].
 
 This project is due on **Friday, May 12th at 11:59 PM EDT**.
 

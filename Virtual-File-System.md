@@ -9,7 +9,7 @@ Accept the assignment here! The project is due Wednesday March 20th, 11:59 PM ET
 
 The stencil for this assignment is a partially completed version of Weenix. This code contains the completed Procs and Drivers projects in assembly file form. You do not need to modify anything in the kernel/proc/ or kernel/drivers/.
 
-Please make sure that you have read the [[Getting Started With Weenix|Getting-Started-with-Weenix]] guide. When you first run Weenix, you will not see the panic mentioned in the guide as processes and threads have already been implemented for you. Instead, you should see:
+Please make sure that you have read the [[Getting Started with Weenix]] guide. When you first run Weenix, you will not see the panic mentioned in the guide as processes and threads have already been implemented for you. Instead, you should see:
 
 ```
 C0 P1 fs/vfs_syscall.c:146 do_mkdir(): Not yet implemented: VFS: do_mkdir, file fs/vfs_syscall.c, line 146
@@ -21,8 +21,8 @@ To build Weenix: `make clean all` or `make all` (remember to use `make clean all
 
 To run Weenix:
 
-    Normally: ./weenix -n
-    With GDB: ./weenix -d gdb
+Normally: `./weenix -n`
+With GDB: `./weenix -d gdb`
 
 ### Logistics for 6770 Students:
 -->
