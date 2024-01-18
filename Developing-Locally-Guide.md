@@ -143,7 +143,6 @@ Breakpoint 2 at 0xffff8000001000e6: file entry/entry.c, line 10.
 init.gdb:40: Error in sourced command file:
 The program is not being run.
 ```
-Make sure you are connected to Brown wifi. If you are unable to connect to Brown wifi, please use FastX instead.
 
 * Make sure to close all QEMU windows before re-running Weenix as previous sessions can interfere.
 
