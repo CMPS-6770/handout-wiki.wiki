@@ -1,6 +1,7 @@
 # Processes and Threads
 
-The deadline for attending your Procs + Drivers milestone meeting with your mentor is **Tuesday, March 3**.  We **highly recommend** that you complete Procs well in advance of this since this is only half of the milestone.
+The soft deadline for Procs is **Thursday, February 8th**. We will have a Procs + Drivers milestone checkin meeting in class on **Wednesday, February 21st**. We recommend that you complete Procs far in advance of this since you will need to complete Drivers by then as well.
+
 
 ## 3.1 Introduction
 This assignment, “Procs”, provides the basic
