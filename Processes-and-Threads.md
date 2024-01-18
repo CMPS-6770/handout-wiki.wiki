@@ -2,7 +2,6 @@
 
 The soft deadline for Procs is **Thursday, February 8th**. We will have a Procs + Drivers milestone checkin meeting in class on **Wednesday, February 21st**. We recommend that you complete Procs far in advance of this since you will need to complete Drivers by then as well.
 
-
 ## 3.1 Introduction
 This assignment, “Procs”, provides the basic
 building blocks for the Weenix operating system: threads, processes, and synchronization primitives. These objects are implemented fully in kernel code, and interactions with user-level processes and threads will not be possible until you implement virtual memory at the end of the semester.
@@ -179,7 +178,7 @@ After all the tests are executed, Weenix should remain sleeping forever—this w
 - **I’m feeling overwhelmed by the codebase—where should I start?**
     - We recommend the following:
         - Read this entire handout!(!!)
-        - Read the gear up slides - [find them here](https://brown-cs1690.github.io/brown-cs167-s22/#/resources)
+        <!-- - Read the gear up slides - [find them here](https://brown-cs1690.github.io/brown-cs167-s22/#/resources)-->
         - Check out all of the provided support code referenced by the handout - you don’t need to understand it deeply yet, but you’ll be using it a lot, and it will be hard to write any code of your own without a basic idea of what’s already done for you. Especially important are 
             - `kernel/include/mm/slab.h` 
             - `kernel/include/util/list.h`
