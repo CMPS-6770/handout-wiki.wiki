@@ -9,7 +9,7 @@ Here are the options for development in this course:
 ```
 sudo apt-get install python2.7 python-minimal cscope nasm make build-essential grub2-common qemu xorriso genisoimage xterm gdb -y
 ```
-If a package that is being installed is not available, please make a post on EdStem! 
+If a package that is being installed is not available, please make a post on Piazza! 
 
 If you use any other setup, we may not be able to provide support in resolving any issues that you might come across.
 
@@ -19,24 +19,38 @@ If you use any other setup, we may not be able to provide support in resolving a
 
 ### VSCode SSH
 
-Another option is to use VSCode to connect to our class server through `ssh`, more instructions of which can be found  at the bottom of this [page](https://cs.brown.edu/about/system/connecting/). Note that if developing Weenix (or any project that needs X11 Forwarding), the specific cluster that you are connecting to does not support X Forwarding. So while you are able to have your changes reflected on the department file system and edit it from your local machine, to run your code, **you must open a separate terminal window and SSH with X forwarding enabled into the server and run Weenix there. (`./weenix -n`)** 
+Use VSCode to connect to our class server through `ssh`.
+
+1. Open VS Code and select the ["Remote Explorer"](https://code.visualstudio.com/docs/remote/ssh) icon in the left sidebar.
+    - You will need Microsoft's "Remote - SSH" and "Remote Explore" extensions installed first.
+2. Hover your cusor over "SSH" (or similar text) under "REMOTES" (or similar) and click on the + icon.
+3. Enter `ssh -A <your-tulane-username>@cmps-lab.cs.tulane.edu`
+4. You should now see `cmps-lab.cs.tulane.edu` listed under "SSH".
+    - If you do not, hover over "REMOTES" and click on the refresh icon.
+5. Connect to the host by hovering over its entry and selecting either connect icon.
+
+Note that if developing Weenix (or any project that needs X11 Forwarding), the specific cluster that you are connecting to does not support X Forwarding. So while you are able to have your changes reflected on the department file system and edit it from your local machine, to run your code, **you must open a separate terminal window and SSH with X forwarding enabled into the server and run Weenix there. (`./weenix -n`)** 
 
 If the guide above does not work, we would recommend editing your configuration file. 
 Open the command palette by navigating to View > Command Palette and type Remote-SSH: Open Configuration File. Add the configuration below to the configuration file that exists in the `~/.ssh` directory.
 
 ```
-Host cmps-lab
+Host cmps-lab.cs.tulane.edu
   HostName cmps-lab.cs.tulane.edu
   User <username>
   ConnectTimeout 60
 ```
 
 ### Github Codespaces (experimental 🧪)
-A method that we've been testing is using [Github Codespaces](https://docs.github.com/en/codespaces/overview) to edit your code through a browser-based VSCode window linked to your repo. We've found that this method provides the best IDE experience, including autocomplete and IntelliSense. However, you still **must connect to a department machine (via SSH or FastX) to run and debug your code.**
+You could also use [Github Codespaces](https://docs.github.com/en/codespaces/overview) to edit your code through a browser-based VSCode window linked to your repo. That this method provides a good IDE experience, including autocomplete and IntelliSense. However, you still **must connect to a department machine (via SSH or FastX) to run and debug your code.**
 
 ### SSH
 #### Mac/Linux
-Follow this [guide](https://cs.brown.edu/about/system/connecting/ssh/osx/). You can develop locally, but you will have to `ssh` through a terminal window locally to run your code (and transfer your code using `scp` or Github to department machines). You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <login>@cmps-lab.cs.tulane.edu -Y`. The `-Y` flag is case sensitive.
+
+**Regular Use**
+
+See the "Remote Matchines" section in MIT's [Missing semester of CS](https://missing.csail.mit.edu/2020/command-line/) website (about halfway down that page).
+You can develop locally, but you will have to `ssh` through a terminal window locally to run your code (and transfer your code using `scp` or Github to department machines). You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh -Y <login>@cmps-lab.cs.tulane.edu -Y`. The flag is case sensitive.
 
 #### Windows
 Follow this [guide](https://cs.brown.edu/about/system/connecting/ssh/windows/). We highly recommend you also setup pageant. If you are running Weenix, you will need to use the MobaXterm instructions on the guide in order to forward X windows. 
