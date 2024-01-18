@@ -8,7 +8,7 @@ Once you've set up your development environment, you can run Weenix.
 
 In order to run Weenix, we must run it in a virtual machine. We use VirtualBox and Vagrant for this.
 
-On a machine with VirtualBox and Vagrant installed (our `cmps-lab` development server is fully setup),
+On a machine with VirtualBox and Vagrant installed (our `cmps-lab` development server is fully setup!),
 navigate into your weenix project root.
 
 Start a VM using vagrant:
