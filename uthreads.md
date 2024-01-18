@@ -170,7 +170,7 @@ to `uthread_join()` is made. Happily, since you are writing the scheduling mecha
 *pthreads*).
 
 If you need a refresher on
-these subjects, feel free to consult the [CS033 slides on pthreads](https://cs0330-fall2022.github.io/lecture/31Threads1.pdf).
+these subjects, feel free to consult the [readings and videos on threads](https://tulane.instructure.com/courses/2278871/pages/1-dot-6-threads).
 
 | ![Life cycle of a uthread](https://github.com/brown-cs1690/handout/assets/40314253/2143f1e8-007f-436a-ae33-bf4af1e6fffc.png) | 
 |:--:| 
