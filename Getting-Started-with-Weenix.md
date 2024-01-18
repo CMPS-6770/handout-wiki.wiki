@@ -21,7 +21,7 @@ Note that although we're providing some functions, you'll still have to implemen
 ./weenix -n -d gdb
 ```
 
-We have provided some [scripts](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix#scripts) below on how to use shortened commands to run Weenix and gdb. Check out the [[Tools]] page for tips and tricks that we recommend when working on Weenix.
+We have provided some [[scripts|Getting-Started-with-Weenix#scripts]] below on how to use shortened commands to run Weenix and gdb. Check out the [[Tools]] page for tips and tricks that we recommend when working on Weenix.
 
 ## Scripts
 You may have noticed that when running Weenix in GDB, the QEMU window annoyingly stays open even after you quit GDB. You've probably noticed that running Weenix requires first cd'ing into the directory containing Weenix or typing the absolute path of the Weenix executable. The TAs a couple years ago wrote two very simple functions that rectified these problems: `rw` and `wg` (short for "run Weenix" and "Weenix GDB"). The first script will run Weenix (with the `-n` argument, if provided), while the second will run Weenix with GDB (with the `-n` argument, if provided), and will close QEMU after GDB exits. Both commands can be run from any directory. Inside Vagrant, these commands are preinstalled. On other systems, copy and paste the text found in weenix-scripts.txt into your `.bashrc` to use them (`cat <weenix home dir>/weenix-scripts.txt >> ~/.bashrc`). Make sure to source it afterwards (`source ~/.bashrc`). You must also replace `<weenix home dir>` with the directory where you normally run `./weenix`. You can find this using `pwd`.
