@@ -1,5 +1,7 @@
 # Virtual Memory
 
+The soft deadline for VM is **Wednesday, May 1st**. You will demo your complete working operating system in our final exam time slot on **Wednesday, May 8th**.
+
 ## Introduction
 
 At this point, your Weenix contains a threading library, some thin
