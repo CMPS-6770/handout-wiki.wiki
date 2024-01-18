@@ -18,7 +18,7 @@ You can now open the folder in your favorite text editor and start coding!
 
 # Handing In
 
-You will be handing in using your Github repository through Gradescope. If this is your first time using Gradescope:
+For the uthreads and mthreads assignments, you will be handing in using your Github repository through Gradescope. If this is your first time using Gradescope:
 * Please sign up using your Tulane email [here](https://www.gradescope.com). 
 
 There are no Gradescope assignments for the projects in Weenix, as the process for grading Weenix is done separately. 
