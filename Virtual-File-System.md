@@ -2,31 +2,11 @@
 
 ## 5.0 Logistics and Additional Documentation
 
-### Logistics for 1670 Students
-
-Accept the assignment [here](https://classroom.github.com/a/vaNt6Z2T)! The project is due **Wednesday March 22nd, 11:59 PM ET**.
-
-The stencil for this assignment is a partially completed version of Weenix. This code contains the completed Procs and Drivers projects in assembly file form. You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. 
-
-**Please make sure that you have read the [Getting Started With Weenix](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix) guide.** When you first run Weenix, you will not see the panic mentioned in the guide as processes and threads have already been implemented for you. Instead, you should see:
-```
-C0 P1 fs/vfs_syscall.c:146 do_mkdir(): Not yet implemented: VFS: do_mkdir, file fs/vfs_syscall.c, line 146
-C0 P1 panic in main/kmain.c:109 make_devices(): assertion failed: !status || status == -EEXIST
-C0 Halting.
-```
-
-To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header file).
-
-To run Weenix:
-* Normally: `./weenix -n`
-* With GDB: `./weenix -d gdb`
-
-### Logistics for 1690 Students:
 Turn on the `VFS` project in your `Config.mk` file and make clean your project before you make any changes.
 
 It would be a great idea to ensure that you've caught as many bugs as possible in your Drivers and Procs code before starting this so they don't give you any problems. Remember to edit some of your Procs code as part of what you need to do in this project!
 
-The soft deadline is **Friday, March 17th**. The deadline for attending a meeting with your mentor is **Friday, March 24th**.
+The soft deadline is **Tuesday, March 12th**. We will have a VFS + S5FS milestone checkin meeting in class on **Wednesday, April 3rd**. We recommend that you complete VFS far in advance of this since you will need to complete S5FS by then as well.
 
 ## Additional Documentation
 For additional wiki information, see the document [[Files and Memory Wiki]].

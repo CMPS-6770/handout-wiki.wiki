@@ -1,32 +1,12 @@
 # System V File System
 
-### For 167 students:
-> Accept the assignment [here](https://classroom.github.com/a/dAbiE6No)!
->
-> The stencil for this assignment is a partially completed version of Weenix. It contains the completed Procs, Drivers, and VFS projects (in assembly). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. Similar to VFS, you will have to build and run the Weenix project in its entirety when running your S5FS.
->
-> To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header file)
-> 
-> To run Weenix:
-> 
-> Normally: `./weenix -n`
->
-> With GDB: `./weenix -d gdb`
->
-> For more info see: [Getting Started With Weenix](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix).
->
-> This project is due on **Friday, May 12th at 11:59 PM EDT**.
->
-> Note that for this assignment, you're provided a complete VFS implementation, so you do **NOT** need to do any additional error handling at the VFS level. If you feel that seeing the VFS source code would be useful for debugging, please make a private post on Ed.  If you get an assertion failure from running the stencil without having implemented anything, that is to be expected. 
->
-> The only functions that you are required to implement are the ones that appear when you run `make nyi`. 
+## 6.0 Logistics and Additional Documentation
 
-### For 169/267 students:
-> Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
->
-> Also, it's important that your VFS code checks for as many errors as possible so that the file systems it runs (like S5FS) don't have to check for the same error cases. Assert statements are still your best friends.
->
-> The soft deadline for S5FS is **Wednesday, April 5th**. The only functions that you are required to implement are the ones that appear when you run `make nyi`.
+Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
+
+Also, it's important that your VFS code checks for as many errors as possible so that the file systems it runs (like S5FS) don't have to check for the same error cases. Assert statements are still your best friends.
+
+The soft deadline for S5FS is **Tuesday, April 2nd**. The only functions that you are required to implement are the ones that appear when you run `make nyi`. We will have a VFS + S5FS milestone checkin meeting in class on **Wednesday, April 3rd**.
 
 ## Introduction
 The System V File System, or “S5FS", is a file system based on the original Unix file system. Although it lacks some of the complex features of a modern file system, Weenix uses it because it provides an excellent introduction to the issues involved in writing an on-disk file system.
