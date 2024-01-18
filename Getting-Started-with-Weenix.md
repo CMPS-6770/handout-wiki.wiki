@@ -15,7 +15,7 @@ Start a VM using vagrant:
 
 `vagrant up`
 
-The first time you do this, it will need to download the virtual machine OS and install it. This will
+The first time you do this, vagrant will need to download the virtual machine OS and install it. This will
 take a few minutes.
 
 Once booted, you will need to ssh in:
