@@ -2,6 +2,30 @@
 
 ## 5.0 Logistics and Additional Documentation
 
+<!--
+### Logistics for 4770 Students
+
+Accept the assignment here! The project is due Wednesday March 20th, 11:59 PM ET.
+
+The stencil for this assignment is a partially completed version of Weenix. This code contains the completed Procs and Drivers projects in assembly file form. You do not need to modify anything in the kernel/proc/ or kernel/drivers/.
+
+Please make sure that you have read the [[Getting Started With Weenix|Getting-Started-with-Weenix]] guide. When you first run Weenix, you will not see the panic mentioned in the guide as processes and threads have already been implemented for you. Instead, you should see:
+
+```
+C0 P1 fs/vfs_syscall.c:146 do_mkdir(): Not yet implemented: VFS: do_mkdir, file fs/vfs_syscall.c, line 146
+C0 P1 panic in main/kmain.c:109 make_devices(): assertion failed: !status || status == -EEXIST
+C0 Halting.
+```
+
+To build Weenix: `make clean all` or `make all` (remember to use `make clean all` if you've changed a header file).
+
+To run Weenix:
+
+    Normally: ./weenix -n
+    With GDB: ./weenix -d gdb
+
+### Logistics for 6770 Students:
+-->
 Turn on the `VFS` project in your `Config.mk` file and make clean your project before you make any changes.
 
 It would be a great idea to ensure that you've caught as many bugs as possible in your Drivers and Procs code before starting this so they don't give you any problems. Remember to edit some of your Procs code as part of what you need to do in this project!
@@ -43,12 +67,13 @@ Rather than allocating space for these structures directly, the `*get()` functio
 For every new pointer to a `vnode_t` or a `file_t`, it may be necessary to increment the relevant reference count with the appropriate `*ref()` function if the new pointer will outlive the pointer it was copied from. For example, a process’s current directory pointer outlasts the method in which that pointer is copied from the filesystem, so you must use `vref()` on the `vnode_t` the filesystem gives you to ensure the `vnode_t` won’t be deallocated prematurely. Note that you will not need to call `vget` or `vget_locked` directly in the code that you write. `vget` would be called in the case that you don't yet have the `vnode_t` and need to initialize a pointer.
 
 **VERY Important Note:** Acquiring a vnode via `vget_locked()` automatically locks the vnode to synchronize access. As a consequence of this locking you have to be careful not to cause a deadlock. If you have a parent directory it is generally safe to lock a child of this directory. However, if you want to lock any two other vnodes you should use `vlock_in_order`.
-
-#### For 1670 Students:
+<!--
+#### For 4770 Students:
 >**You may assume that processes properly manage reference counts when exiting.**
 
-#### For 1690 Students:
-> You have have to add to your **procs** code in order to properly manage reference counts.
+#### For 6770 Students:
+-->
+> You have to add to your **procs** code in order to properly manage reference counts.
 
 Keeping reference counts correct is one of the toughest parts of the virtual file system. In order to make sure it is being done correctly, some sanity checking is done at shutdown time to make sure that all reference counts make sense. If they do not, the kernel will panic, alerting you to bugs in your file system. Below we discuss a few complications with this system.
 
@@ -62,7 +87,8 @@ Note that you do not have to handle mounting a file system on top of an existing
 If mounting is implemented then the vnode’s structure contains a field `vn_mount` which points either to the vnode itself or to the root vnode of a file system mounted at this vnode. If the reference count of a vnode were incremented due to this self-reference then the vnode would never be cleaned up because its reference count would always be at least 1 greater than the number of cached data blocks. Therefore the Weenix convention is that the `vn_mount` pointer does not cause the reference count of the vnode it is pointing to to be incremented. This is true even if `vn_mount` is not a self-reference, but instead points to the root of another file system. This behavior is acceptable because the `fs_t` structure always keeps a reference to the root of its file system. Therefore the root of a mounted file system will never be cleaned up.
 It is important to note that the `vn_mtpt` pointer in `fs_t` does increment the reference count on the vnode where the file system is mounted. This is because the mount point’s vnode’s `vn_mount` field is what keeps track of which file system is mounted at that vnode. If the vnode where to be cleaned up while a file system is mounted on it Weenix would lose the data in `vn_mount`. By incrementing the reference count on the mount point’s vnode Weenix ensures that the mount point’s vnode will not be cleaned up as long as there is another file system mounted on it.
 
-## 5.1.4 Weenix Overview for 1670 Students
+<!--
+## 5.1.4 Weenix Overview for 4770 Students
 
 ### Processes Overview
 As the name suggests, the Procs part of Weenix adds the capability for processes, threads, and synchronization primitives. Weenix is run on only one processor and each process has a single kernel thread. 
@@ -75,8 +101,9 @@ This is where more initialization of the system happens, specifically relating t
 The drivers project manages the device drivers for terminals, disks, and the memory devices `/dev/null` and `/dev/zero`. This is the code that enables the tty to read from/write to the terminal. The memory devices are something you might be familiar with if you've used a Linux/UNIX machine: writing to `/dev/null` will always succeed (data is discarded), while reading will return `0` immediately. Writing to `/dev/zero` is the same as to `/dev/null` but reading will return as many `\0` bytes as you tried to read.
 
 You should already find some drivers code in `initproc_run` which inits 3 kernel shells on the ttys. Further, the `make_devices()` function called below `vfs_init` is used to create files for the devices that are mentioned above. Please do not modify the 
+-->
 
-## 5.1.5 Getting Started
+## 5.1.4 Getting Started
 In this assignment, we will be giving you a bunch of header files and method declarations. You will supply most of the implementation. You will be working in the `fs/` module in your source tree (found under the directory `kernel/`). You will be manipulating the kernel data structures for files (`file_t` and `vnode_t`) by writing much of UNIX’s system call interface. We will be providing you with a simple in-memory file system for testing (`ramfs`). You will also need to write the special files to interact with devices.
 As always, you can run `make nyi` to see which functions must be implemented.
 The following is a brief check-list of all the features which you will be adding to Weenix in this assignment.
@@ -89,8 +116,10 @@ The following is a brief check-list of all the features which you will be adding
 
 Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs.h`. You will also find some relevant constants in `include/config.h`, as well as `include/fs/stat.h` and `include/fs/fctnl.h`. 
 
+<!--
 #### For 1670 Students
 - It may also be helpful to take a look at `include/proc/proc.h` for more information about a process and its open files and current working directory. The current running process can be referenced by a global variable called `curproc`.
+-->
 
 ## 5.2 The ramfs File System
 The `ramfs` file system is an extremely simple file system that resides in memory and provides a basic implementation of all the file system operations. Note that `ramfs` files also cannot exceed one page (4096 bytes) in size. All of the code for `ramfs` is provided for you.
@@ -155,7 +184,7 @@ As always, we recommend using gdb to help debug. You may also find that using pr
 
 ### 5.7.1 Debugging a page fault
 
-You may encounter kernel page faults (i.e. accessing invalid memory) when debugging Weenix, and when backtracing you may not see a helpful stack trace. To debug this, we recommend following the steps listed [here](https://github.com/brown-cs1690/handout/wiki/Debugging#debugging-a-page-fault).
+You may encounter kernel page faults (i.e. accessing invalid memory) when debugging Weenix, and when backtracing you may not see a helpful stack trace. To debug this, we recommend following the steps listed [Debugging#debugging-a-page-fault].
 
 ### 5.7.2 Debugging reference counts
 

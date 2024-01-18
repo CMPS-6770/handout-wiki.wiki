@@ -2,6 +2,32 @@
 
 ## 6.0 Logistics and Additional Documentation
 
+<!--
+### For 4770 students:
+
+Accept the assignment [here]()!
+
+The stencil for this assignment is a partially completed version of Weenix. It contains the completed Procs, Drivers, and VFS projects (in assembly). You do not need to modify anything in the kernel/proc/ or kernel/drivers/. Similar to VFS, you will have to build and run the Weenix project in its entirety when running your S5FS.
+
+To build Weenix: `make clean all` or make all (use `make clean all` if you've changed a header file)
+
+To run Weenix:
+
+Normally: `./weenix -n`
+
+With GDB: `./weenix -d gdb`
+
+For more info see: [[Getting Started With Weenix|Getting-Started-with-Weenix]].
+
+This project is due on **Friday, May 12th at 11:59 PM EDT**.
+
+Note that for this assignment, you're provided a complete VFS implementation, so you do NOT need to do any additional error handling at the VFS level. If you feel that seeing the VFS source code would be useful for debugging, please make a private post on Ed. If you get an assertion failure from running the stencil without having implemented anything, that is to be expected.
+
+The only functions that you are required to implement are the ones that appear when you run `make nyi`.
+
+### For 6770 students:
+-->
+
 Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
 
 Also, it's important that your VFS code checks for as many errors as possible so that the file systems it runs (like S5FS) don't have to check for the same error cases. Assert statements are still your best friends.
@@ -91,7 +117,7 @@ Although this may sound like common sense, it is important that you use a fileâ€
 
 You always need to check for things that can go wrong. When an error condition occurs, you should return `-errno` where `errno` is the error number that indicates the type of error that occurred. For example, if you run out of free data blocks when attempting to write to a new block of a file, you should return `-ENOSPC`. You should __always__ check the return value from non-void functions you call, and if the returned value is negative you often need to propagate it up. Returning `-1` or setting the current threadâ€™s `-errno` variable is not correct.
 
-> ### Note for 169/267:
+<!-- ### Note for 169/267:-->
 > If you know that some error condition should always be dealt with at the VFS layer, you should assert that it does not occur in the S5FS layer to identify bugs in your VFS implementation while you develop.
 
 We have tried to indicate some errors that you should check for in the comments, but we have probably not mentioned all of them, so you should go over your code thoroughly to make sure that you handle all possible errors.
