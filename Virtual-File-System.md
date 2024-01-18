@@ -8,10 +8,10 @@ It would be a great idea to ensure that you've caught as many bugs as possible i
 
 The soft deadline is **Tuesday, March 12th**. We will have a VFS + S5FS milestone checkin meeting in class on **Wednesday, April 3rd**. We recommend that you complete VFS far in advance of this since you will need to complete S5FS by then as well.
 
-## Additional Documentation
+## Additional Documentation and Resources
 For additional wiki information, see the document [[Files and Memory Wiki]].
 
-See the FAQ on [Edstem](https://edstem.org/us/courses/36329/discussion/2674427).
+Use the Q&A system on [Piazza](https://piazza.com/class/lmt96i1rrk576o) for any questions you have or issues you run into.
 
 ## 5.1 VFS Introduction
 The virtual file system, known as the “VFS” provides a common interface between the operating system kernel and the various file systems. The VFS interface allows one to add many different types of file systems to one’s kernel and access them through the same UNIX-style interface. For instance, here are three examples of writing to a “file”:
