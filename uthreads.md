@@ -13,7 +13,7 @@ If this is your first time installing a Github Classroom assignment, or you need
 
 Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Developing Locally Guide|Developing Locally Guide]] for more details. 
 
-Be sure to make commits frequently so you won’t lose your work! This project is due on **Feb 1st at 11:59 PM CT**. 
+Be sure to make commits frequently so you won’t lose your work! This project is due on **Thursday, Feb 1st at 11:59 PM CT**. 
 
 Background
 ==========
