@@ -1,4 +1,4 @@
-# Developing Locally
+# Developing Weenix
 You will need to run and compile code for this class in an x86 Linux-based environment.
 
 Here are the options for development in this course:
@@ -13,7 +13,7 @@ If a package that is being installed is not available, please make a post on Pia
 
 If you use any other setup, we may not be able to provide support in resolving any issues that you might come across.
 
-## Remote Development on Department Machines 
+## Remote Development on our Development Server 
 
 **✅ This is the recommended method for this course!**
 
@@ -29,7 +29,7 @@ Use VSCode to connect to our class server through `ssh`.
     - If you do not, hover over "REMOTES" and click on the refresh icon.
 5. Connect to the host by hovering over its entry and selecting either connect icon.
 
-Note that if developing Weenix (or any project that needs X11 Forwarding), the specific cluster that you are connecting to does not support X Forwarding. So while you are able to have your changes reflected on the department file system and edit it from your local machine, to run your code, **you must open a separate terminal window and SSH with X forwarding enabled into the server and run Weenix there. (`./weenix -n`)** 
+Note that if developing Weenix (or any project that needs X11 Forwarding), the specific cluster that you are connecting to does not support X Forwarding. So while you are able to have your changes reflected on the department file system and edit it from your local machine, to run your code, **you must open a separate terminal window and SSH with X forwarding enabled into the server and run Weenix there.** 
 
 If the guide above does not work, we would recommend editing your configuration file. 
 Open the command palette by navigating to View > Command Palette and type Remote-SSH: Open Configuration File. Add the configuration below to the configuration file that exists in the `~/.ssh` directory.
@@ -41,7 +41,16 @@ Host cmps-lab.cs.tulane.edu
   ConnectTimeout 60
 ```
 
-### Github Codespaces (experimental 🧪)
+### X Server
+
+In order to see Weenix when you run it, you will need to have an X Server installed on your local machine.
+
+- For Mac, you should install [XQuartz](https://www.xquartz.org/).
+- For Windows, you should install [PuTTY](https://www.putty.org/) and [MobaXTerm](https://mobaxterm.mobatek.net/).
+
+With an X Server install and the ability to ssh into our development server, you have the ability to implement, compile, and run Weenix.
+
+## Github Codespaces (experimental 🧪)
 You could also use [Github Codespaces](https://docs.github.com/en/codespaces/overview) to edit your code through a browser-based VSCode window linked to your repo. That this method provides a good IDE experience, including autocomplete and IntelliSense. However, you still **must connect to a department machine (via SSH or FastX) to run and debug your code.**
 
 ### SSH

@@ -1,9 +1,40 @@
 ## Getting Started
 
 To get started, accept the [Weenix Assignment](https://classroom.github.com/a/7Kd19GpJ) from GitHub classroom. 
-Make sure to read the page [[Developing Locally|Developing-Locally-Guide]] before running Weenix.
+Make sure to read the page [[Development Guide|Developing-Locally-Guide]] before running Weenix. This gives
+instructions for setting up your development environment.
 
-To run Weenix, use the following commands from the project root:
+Once you've set up your development environment, you can run Weenix.
+
+In order to run Weenix, we must run it in a virtual machine. We use VirtualBox and Vagrant for this.
+
+On a machine with VirtualBox and Vagrant installed (our `cmps-lab` development server is fully setup),
+navigate into your weenix project root.
+
+Start a VM using vagrant:
+
+`vagrant up`
+
+The first time you do this, it will need to download the virtual machine OS and install it. This will
+take a few minutes.
+
+Once booted, you will need to ssh in:
+
+`vagrant ssh -- -Y`
+
+The `-Y` is case sensitive and enables X11 forwarding which is necessary to see weenix run.
+
+Now you should be in the VM you will run Weenix in.
+
+Vagrant VMs maintain a shared directory between the host and the VM. In the VM, this directory is
+`/vagrant`. On the host, the shared directory is the one you ran vagrant in. As a result, if you
+change directory into `/vagrant`, you should see all your Weenix files.
+
+`cd /vagrant`
+
+Now you can run Weenix!
+
+To run Weenix, use the following commands:
 ```bash
 make
 ./weenix -n
@@ -12,9 +43,29 @@ make
 
 Your Weenix should run and then panic with the following error:
 ```
-initproc_start(): Not yet implemented: PROCS: initproc_start, file main/kmain.c, line 167
+C0 P0 main/kmain.c:181 initproc_start(): Not yet implemented: PROCS: initproc_start, file main/kmain.c, line 181
+C0 P0 panic in main/kmain.c:96 kmain():
+Returned to kmain()
+
+C0 Halting.
 ```
-If this happens, you are all set to start working on [[Procs|Processes-and-Threads]]! (Note that all future assignment handouts are already on the [[Wiki|Home]]).
+The terminal will then hang. Kill it using `ctrl-c`.
+
+To shut down your vagrant VM:
+
+`exit`
+
+This will return you to the development server.
+
+You can shut down the VM:
+
+`vagrant halt`
+
+When you aren't running and testing Weenix, please shut down your vagrant VM to save RAM and CPU.
+
+If you've made it through these instructions, you are all set to start working on [[Procs|Processes-and-Threads]]! (Note that all future assignment handouts are already on the [[Wiki|Home]]).
+
+If you are stuck, please post to Piazza!
 
 Note that although we're providing some functions, you'll still have to implement everything listed by the output of `make nyi`. To run Weenix with gdb, you should run the following:
 ```bash
