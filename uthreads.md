@@ -161,7 +161,7 @@ The caller of `uthread_switch` will set the state of the current thread to what 
 
 When the current thread wishes to wake up another, it calls `uthread_wake`. Its argument is a pointer to the thread to be woken up. If that thread isn't in the `UT_WAIT` state, it does nothing, but if it is (the usual case), that thread is removed from the wait queue it is in, its state is set to `UT_RUNNABLE`, and it is moved to the `runq`.
 
-When we say that `uthread_switch` gives the CPU to some other thread, we mean that it gives the CPU to the highest priority, longest waiting runnable thread. the `runq` is actually an array of queues, one for each priority level -- threads with higher priority values run in preference to those with lower values. This priority value is initially set when the thread is created (it's an argument to `uthread_create`), but can be changed via calls to `uthread_setprio`. Keep in mind that if one thread sets the priority of another thread to a value higher than its own, then that other thread, if it's runnable preempts the thread calling `uthread_setprio`.
+When we say that `uthread_switch` gives the CPU to some other thread, we mean that it gives the CPU to the highest priority, longest waiting runnable thread. the `runq` is actually an array of queues, one for each priority level -- threads with higher priority values run in preference to those with lower values. This priority value is initially set when the thread is created (it's an argument to `uthread_create`), but can be changed via calls to `uthread_setprio`. Keep in mind that if one thread sets the priority of another thread to a value higher than its own, then that other thread, if it's runnable, preempts the thread calling `uthread_setprio`.
 
 In general, the *uthreads* assignment has been designed to behave like a
 system you are familiar with, *pthreads*. As such, it has functions to
@@ -172,12 +172,20 @@ to `uthread_join()` is made. Happily, since you are writing the scheduling mecha
 *pthreads*).
 
 If you need a refresher on
-these subjects, feel free to consult the [readings and videos on threads](https://tulane.instructure.com/courses/2278871/pages/1-dot-6-threads).
+these subjects, please to consult the [readings and videos on threads](https://tulane.instructure.com/courses/2278871/pages/1-dot-6-threads).
 
+Thread Life Cycle Diagram
+-------------------------
+
+| ![get_file_block image](figures/life_cycle_threads.png)
+|:--:|
+| Figure 1: Life cycle of a *uthread* |
+
+<!--
 | ![Life cycle of a uthread](https://github.com/brown-cs1690/handout/assets/40314253/2143f1e8-007f-436a-ae33-bf4af1e6fffc.png) | 
 |:--:| 
 | Figure 1: Life cycle of a *uthread* |
-<!-- <p align="center">
+ <p align="center">
   <img src="https://user-images.githubusercontent.com/44309688/105413931-cc2c1e00-5c04-11eb-98ed-1841fa8fa777.png" alt="Life cycle of a uthread" height="400" />
 </p> -->
 
