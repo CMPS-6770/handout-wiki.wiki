@@ -248,11 +248,13 @@ each thread keep track of its own `no_preempt_count`.
 Dealing with Dead Threads: The Reaper
 -------------------------------------
 
-As discussed in lecture, the reaper thread is responsible for cleaning
-up the resources of unused threads. It is important to note that the
-reaper does not clean up non-detached threads which have exited
-but not yet been joined. In other words, either `uthread_join` or `uthread_detach` must be called in order for those threads to be properly cleaned up. We have given you a complete reaper as `reaper` in
-`uthread.c`. You should look at it to understand what this means.
+As discussed in Doeppner's *Operating Systems in Depth*, section 4.1.3 "Processes and Threads", 
+the reaper thread is responsible for cleaning up the resources of unused threads. It is 
+important to note that the reaper does not clean up non-detached threads which have 
+exited but not yet been joined. In other words, either `uthread_join` or `uthread_detach` 
+must be called in order for those threads to be properly cleaned up. We have given you 
+a complete reaper as `reaper` in `uthread.c`. You should look at it to understand what 
+this means.
 
 Error Reporting
 ---------------
