@@ -294,12 +294,24 @@ We can't stress enough how important test code is in an assignment like
 this. Without proper test code, finding bugs will be next to impossible.
 Make sure to test all sorts of situations with lots of threads at
 different priority levels. The `Makefile` included with the assignment
-will compile an interesting test program which uses the *uthreads* functions,
-just to get you started (run `./test` from the directory your *uthreads*
-library is in). The expected output is to first get "hello" from each 
+will compile three interesting test programs which uses the *uthreads* functions:
+- `test`
+- `non_preemptive_test`
+- `preemptive_test`
+
+`test` is a single program that extensively uses the basic functionality of your
+uthreads library. `non_preemptive_test` and `preemptive_test` are suites of unit
+tests which extensively test the behavior of your library. 
+
+We recommend starting by running `./test` from the directory your *uthreads*
+library is in. The expected output is to first get "hello" from each 
 thread 10 times. Next, each thread will exit and be joined.
 **If it runs and exits cleanly, most of your basic**
-**functionality is working, but be sure to test other cases. You might find it helpful to write your own tests as you are writing code for this assignment. Feel free to add those tests to the test.c file!**
+**functionality is working, but be sure to test other cases. You might find**
+**it helpful to write your own tests as you are writing code for this assignment.**
+**Feel free to add those tests to the test.c file!**
+
+Once you have `./test` working, 
 
 | ![image](https://github.com/brown-cs1690/handout/assets/40314253/c9391fba-41a4-4e98-a2b9-5765cf39677e) |
 |:--:| 
@@ -312,7 +324,28 @@ package and debug it. This is your first real systems-level coding
 project, and it is highly recommended that you assert a general sane
 state of the system whenever you enter a function. Thinking about what a
 "sane state" means should lead to a greater understanding of what is
-happening at any given time and what could go wrong.  
+happening at any given time and what could go wrong.
+
+After you have `test` working, then you can more extensively test your
+libary using the test suites `non_preemptive_test` and `preemptive_test`.
+
+`non_preemptive_test` has 11 tests (0-10). You can run any individual one by:
+
+`$ ./non_preemptive_test test_num`
+
+e.g,
+
+`$ ./non_preemptive_test 0`
+
+Test 8, "thread bomb" is not working and can not be run (its option is
+commented out, see the source, function `mainthread()`) 
+
+Likewise, `preemptive_test` has 7 tests (0-6), all of which work.
+
+These tests are the tests that are run on gradescope so once you know 
+that once you can cleanly execute `test` and pass all the tests in 
+`non_preemptive_test` and `preemptive_test`, then  you will earn all 
+the points for this assignment.
 
 <!-- A caveat though: if
 you have an `assert` that fails in `uthread_yield()`, your program will
