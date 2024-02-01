@@ -1,7 +1,7 @@
 ## Getting Started
 
 To get started, accept the [Weenix Assignment](https://classroom.github.com/a/7Kd19GpJ) from GitHub classroom. 
-Make sure to read the page [[Development Guide|Developing-Locally-Guide]] before running Weenix. This gives
+Make sure to read the page [[Development Guide|Development-Guide]] before running Weenix. This gives
 instructions for setting up your development environment.
 
 Once you've set up your development environment, you can run Weenix.
