@@ -155,7 +155,17 @@ When running your tests in Weenix, if you have any outputs from the debugging pr
 After all the tests are executed, Weenix should remain sleeping forever—this will change in the next project, Drivers. This is what your output should look like, before adding any additional tests:
 <img width="1217" alt="weenix-procs-tests-expected" src="https://github.com/brown-cs1690/handout/assets/87140171/0f51cb17-7f59-4b58-aebb-d7344684dbf8">
 
-## 3.9 Frequently Asked Questions
+## 3.9 Debugging
+
+To run weenix in gdb:
+
+`./weenix -d gdb`
+
+or just `wg` if you use the scripts in weenix-scripts.txt.
+
+You can add GDB commands which you want to run every time you boot weenix to `init.gdb`.
+
+## 3.10 Frequently Asked Questions
 
 - **What are the spinlocks for?**
     - You'll notice many references to spinlocks throughout the Procs code (as well as code for other projects). These are for synchronizing access to kernel resources (queues, for instance) when SMP (multiple cores) is enabled. Since we are not implementing SMP support, you can effectively ignore any mention of spinlocks.
