@@ -1,55 +1,63 @@
-Introduction
-============
+# Introduction
 
-In this project you will develop and test your very own user-level
-threads package complete with thread creation/deletion/joining, mutexes,
-condition variables, and a priority-based scheduler. Having completed
-this assignment, you should be able to write multi-threaded applications
-using your package instead of, say, *pthreads*. 
+In this project you will develop and test your very own user-level threads
+package complete with thread creation/deletion/joining, mutexes, condition
+variables, and a priority-based scheduler. Having completed this assignment, you
+should be able to write multi-threaded applications using your package instead
+of, say, _pthreads_.
 
 Download the stencil [here](https://classroom.github.com/a/pv1-N9TB).
 
-If this is your first time installing a Github Classroom assignment, or you need a refresher, please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you through how to get setup with Git and install an assignment. 
+If this is your first time installing a Github Classroom assignment, or you need
+a refresher, please refer to the
+[[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you
+through how to get setup with Git and install an assignment.
 
-Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Development Guide]] for more details. 
+Please be sure to run and compile your code in a Linux environment. Some options
+are working on our development server (over SSH) or setting up a virtual
+environment using Vagrant/VirtualBox. Please see our [[Development Guide]] for
+more details.
 
-Be sure to make commits frequently so you won’t lose your work! This project is due on **Thursday, Feb 1st at 11:59 PM CT**.
+Be sure to make commits frequently so you won’t lose your work! This project is
+due on **Thursday, Feb 1st at 11:59 PM CT**.
 
-Finally, use the Q&A system on [Piazza](https://piazza.com/class/lmt96i1rrk576o).
+Finally, use the Q&A system on
+[Piazza](https://piazza.com/class/lmt96i1rrk576o).
 
-Background
-==========
+# Background
 
-Linux (and most other operating systems) have the notion of a "machine
-context" which contains the complete state (at least everything viewable
-from user-land) of the CPU at any given time. Usually this includes a
-pointer to the stack, register contents, and other bookkeeping
-information. The idea is that since contexts contain a complete
-description of the CPU state, you should be able to save the current
-state and exchange it with another state (which has either been
-previously saved or constructed by hand). This enables the operating
-system to suspend and resume execution of programs at will, and also
-enables you to write a user-land threads package. As a note, "user-land"
-refers to threads run in user-mode that are created by user applications
-(as opposed to a kernel thread, which is directly supported by the OS).
+Linux (and most other operating systems) have the notion of a "machine context"
+which contains the complete state (at least everything viewable from user-land)
+of the CPU at any given time. Usually this includes a pointer to the stack,
+register contents, and other bookkeeping information. The idea is that since
+contexts contain a complete description of the CPU state, you should be able to
+save the current state and exchange it with another state (which has either been
+previously saved or constructed by hand). This enables the operating system to
+suspend and resume execution of programs at will, and also enables you to write
+a user-land threads package. As a note, "user-land" refers to threads run in
+user-mode that are created by user applications (as opposed to a kernel thread,
+which is directly supported by the OS).
 
-Let's try an example. Say you have threads *T<sub>A</sub>*, *T<sub>B</sub>*, and *T<sub>C</sub>* with
-contexts *C<sub>A</sub>*, *C<sub>B</sub>*, and *C<sub>C</sub>* of which *T<sub>A</sub>* is currently running.
-Say *T<sub>A</sub>* calls `swap(`*C<sub>A</sub>*, *C<sub>B</sub>*`)`, causing the current machine state
-to be saved as *C<sub>A</sub>* and the thread *T<sub>B</sub>* to begin executing. *T<sub>B</sub>* then
-does a `swap(`*C<sub>B</sub>*, *C<sub>C</sub>*`)`, causing *T<sub>C</sub>* to start running. Eventually
-*T<sub>C</sub>* decides that for whatever reason it wants to allow thread *T<sub>A</sub>*
-to run again. When it calls `swap(`*C<sub>C</sub>*, *C<sub>A</sub>*`)`, the machine state that
-was previously saved as *C<sub>A</sub>* is restored, and *T<sub>A</sub>* starts running
-again. From *T<sub>A</sub>*'s perspective, the call to `swap()` simply did nothing
-except pause for some period of time.
+Let's try an example. Say you have threads _T<sub>A</sub>_, _T<sub>B</sub>_, and
+_T<sub>C</sub>_ with contexts _C<sub>A</sub>_, _C<sub>B</sub>_, and
+_C<sub>C</sub>_ of which _T<sub>A</sub>_ is currently running. Say
+_T<sub>A</sub>_ calls `swap(`_C<sub>A</sub>_, _C<sub>B</sub>_`)`, causing the
+current machine state to be saved as _C<sub>A</sub>_ and the thread
+_T<sub>B</sub>_ to begin executing. _T<sub>B</sub>_ then does a
+`swap(`_C<sub>B</sub>_, _C<sub>C</sub>_`)`, causing _T<sub>C</sub>_ to start
+running. Eventually _T<sub>C</sub>_ decides that for whatever reason it wants to
+allow thread _T<sub>A</sub>_ to run again. When it calls `swap(`_C<sub>C</sub>_,
+_C<sub>A</sub>_`)`, the machine state that was previously saved as
+_C<sub>A</sub>_ is restored, and _T<sub>A</sub>_ starts running again. From
+_T<sub>A</sub>_'s perspective, the call to `swap()` simply did nothing except
+pause for some period of time.
 
-It is important to note that context and threads are fundamentally
-different things. A context is merely a snapshot of the CPU as it is at
-a point in time/code. Threads are a kernel construct that contain a
-bunch of other information which is unimportant to the hardware
-(scheduling priority, thread state information, signal mask,
-etc.). Threads contain a context, not the other way around.
+It is important to note that context and threads are fundamentally different
+things. A context is merely a snapshot of the CPU as it is at a point in
+time/code. Threads are a kernel construct that contain a bunch of other
+information which is unimportant to the hardware (scheduling priority, thread
+state information, signal mask, etc.). Threads contain a context, not the other
+way around.
 
 <!-- The other little bit of magic that you will be (indirectly) employing is
 interpositioning, which Professor Doeppner touched on briefly in his
@@ -61,17 +69,15 @@ normally block. In our syscall wrapper, we will call your
 `uthread_yield()` function which will cause another, appropriately
 prioritized thread to begin executing. -->
 
-The Assignment
-==============
+# The Assignment
 
-*uthreads* is a user-level threading package which has been loosely
-based on the familiar *pthreads* interface. It supports the creation of
-threads which can be joined with or detached, a simple priority based
-scheduler, mutexes and condition variables. You will be writing the
-majority of the *uthreads* code, but your generous TAs have provided you
-with some code for dealing with dead threads in addition to a wrapper around the 
-Linux function for creating contexts.
-The *uthreads* functions which we give you that you might have to call
+_uthreads_ is a user-level threading package which has been loosely based on the
+familiar _pthreads_ interface. It supports the creation of threads which can be
+joined with or detached, a simple priority based scheduler, mutexes and
+condition variables. You will be writing the majority of the _uthreads_ code,
+but your generous TAs have provided you with some code for dealing with dead
+threads in addition to a wrapper around the Linux function for creating
+contexts. The _uthreads_ functions which we give you that you might have to call
 yourself are:
 
 ```c
@@ -85,10 +91,9 @@ void uthread_makecontext(uthread_ctx_t *ctx, char *stack,
                          long arg1, void *arg2);
 ```
 
-as well as the functions in `uthread_queue.h` and the macros in
-`list.h`.
+as well as the functions in `uthread_queue.h` and the macros in `list.h`.
 
-The *uthreads* API functions which you must implement are:
+The _uthreads_ API functions which you must implement are:
 
 ```c
 // uthread.c
@@ -122,212 +127,243 @@ void uthread_cond_broadcast(uthread_cond_t *cond);
 void uthread_cond_signal(uthread_cond_t *cond);
 ```
 
-This may seem like a lot of work, but most of these functions are short.
-As a case-in-point, we are providing you with 800+ lines of stencil code
-and the TA implementation is less than 1000 lines total. So, while this
-assignment contains some concepts that you might not have been exposed
-to, it is mercifully short.
+This may seem like a lot of work, but most of these functions are short. As a
+case-in-point, we are providing you with 800+ lines of stencil code and the TA
+implementation is less than 1000 lines total. So, while this assignment contains
+some concepts that you might not have been exposed to, it is mercifully short.
 
-These functions are marked by `NOT_YET_IMPLEMENTED` macros found in the
-code. To see a list of all the functions you still need to implement,
-type `make nyi` from the command line, while in the same directory as
-the Makefile we have included.
+These functions are marked by `NOT_YET_IMPLEMENTED` macros found in the code. To
+see a list of all the functions you still need to implement, type `make nyi`
+from the command line, while in the same directory as the Makefile we have
+included.
 
-Overview
---------
+## Overview
 
-Each of the functions mentioned above has extensive comments in the
-source code which explain what is expected of you, but to save you some
-time, we will give you a brief summary of how the system works as a
-whole.
+Each of the functions mentioned above has extensive comments in the source code
+which explain what is expected of you, but to save you some time, we will give
+you a brief summary of how the system works as a whole.
 
-The first thing that any executable that uses your threads package
-should call is `uthread_start`. This should be called exactly once and
-is responsible for setting up global data structures such as the
-`uthreads` array. It creates the first thread (and allocates its stack),
-which then calls the function that was passed to uthread_start.
+The first thing that any executable that uses your threads package should call
+is `uthread_start`. This should be called exactly once and is responsible for
+setting up global data structures such as the `uthreads` array. It creates the
+first thread (and allocates its stack), which then calls the function that was
+passed to uthread_start.
 
-Threads may be in one of a number of states: 
-* `UT_ON_CPU`, at most one thread is in this state and it is running
-* `UT_RUNNABLE`, it would like to be running, but is waiting its turn for the CPU
-* `UT_WAIT`, it is in a queue, waiting for something to happen, such as a mutex being unlocked
-* `UT_ZOMBIE`, it has terminated and is waiting to be reaped (explained soon)
+Threads may be in one of a number of states:
 
-After the uthreads have been initialized (via the call to `uthread_start`), all actions are done in the context of the current thread, which is pointed to by `ut_curthr` (among your duties is to make sure that this is true). If the current thread wishes to make some other thread the current thread, it calls `uthread_switch` (in uthread_sched.c). Often, but not always, when the current thread calls `uthread_switch`, it puts itself on a queue as part of the call. This queue may be a queue of threads waiting for something to happen (such as a mutex being unlocked) or a queue of threads waiting for their turn to run (this queue is called the `runq` -- more on it later). Thus `uthread_switch` has two arguments. The first, if not zero, is the address of a wait queue the thread should be put on as part of the call to `uthread_switch`. The second, if non-zero, means that the current thread should be put on the `runq` and the state of the thread should be modified to be `UT_RUNNABLE`. It definitely shouldn't be the case that both arguments are non-zero.
+- `UT_ON_CPU`, at most one thread is in this state and it is running
+- `UT_RUNNABLE`, it would like to be running, but is waiting its turn for the
+  CPU
+- `UT_WAIT`, it is in a queue, waiting for something to happen, such as a mutex
+  being unlocked
+- `UT_ZOMBIE`, it has terminated and is waiting to be reaped (explained soon)
 
-The caller of `uthread_switch` will set the state of the current thread to what it should be after it yields its current-thread status. For example, in `uthread_mtx_lock`, if the mutex is already locked, the current thread sets its state to `UT_WAIT` and then calls `uthread_switch`, specifying in its first argument the address of the queue of threads waiting on this mutex. Thus `uthread_switch` will put the thread on the proper queue (and it's already marked as being in the `UT_WAIT` state) and switch to some other thread.
+After the uthreads have been initialized (via the call to `uthread_start`), all
+actions are done in the context of the current thread, which is pointed to by
+`ut_curthr` (among your duties is to make sure that this is true). If the
+current thread wishes to make some other thread the current thread, it calls
+`uthread_switch` (in uthread_sched.c). Often, but not always, when the current
+thread calls `uthread_switch`, it puts itself on a queue as part of the call.
+This queue may be a queue of threads waiting for something to happen (such as a
+mutex being unlocked) or a queue of threads waiting for their turn to run (this
+queue is called the `runq` -- more on it later). Thus `uthread_switch` has two
+arguments. The first, if not zero, is the address of a wait queue the thread
+should be put on as part of the call to `uthread_switch`. The second, if
+non-zero, means that the current thread should be put on the `runq` and the
+state of the thread should be modified to be `UT_RUNNABLE`. It definitely
+shouldn't be the case that both arguments are non-zero.
+
+The caller of `uthread_switch` will set the state of the current thread to what
+it should be after it yields its current-thread status. For example, in
+`uthread_mtx_lock`, if the mutex is already locked, the current thread sets its
+state to `UT_WAIT` and then calls `uthread_switch`, specifying in its first
+argument the address of the queue of threads waiting on this mutex. Thus
+`uthread_switch` will put the thread on the proper queue (and it's already
+marked as being in the `UT_WAIT` state) and switch to some other thread.
 
 <!--Another example is `uthread_yield`. The caller (again, the current thread -- `ut_curthr`) sets its state to be `UT_RUNNABLE` (it was `UT_ON_CPU`, but it will yield the CPU to some other thread) and calls `uthread_switch`. This time the first argument is zero, but the second argument is one, since the thread is to be placed in the `runq`.-->
 
-When the current thread wishes to wake up another, it calls `uthread_wake`. Its argument is a pointer to the thread to be woken up. If that thread isn't in the `UT_WAIT` state, it does nothing, but if it is (the usual case), that thread is removed from the wait queue it is in, its state is set to `UT_RUNNABLE`, and it is moved to the `runq`.
+When the current thread wishes to wake up another, it calls `uthread_wake`. Its
+argument is a pointer to the thread to be woken up. If that thread isn't in the
+`UT_WAIT` state, it does nothing, but if it is (the usual case), that thread is
+removed from the wait queue it is in, its state is set to `UT_RUNNABLE`, and it
+is moved to the `runq`.
 
-When we say that `uthread_switch` gives the CPU to some other thread, we mean that it gives the CPU to the highest priority, longest waiting runnable thread. the `runq` is actually an array of queues, one for each priority level -- threads with higher priority values run in preference to those with lower values. This priority value is initially set when the thread is created (it's an argument to `uthread_create`), but can be changed via calls to `uthread_setprio`. Keep in mind that if one thread sets the priority of another thread to a value higher than its own, then that other thread, if it's runnable, preempts the thread calling `uthread_setprio`.
+When we say that `uthread_switch` gives the CPU to some other thread, we mean
+that it gives the CPU to the highest priority, longest waiting runnable thread.
+the `runq` is actually an array of queues, one for each priority level --
+threads with higher priority values run in preference to those with lower
+values. This priority value is initially set when the thread is created (it's an
+argument to `uthread_create`), but can be changed via calls to
+`uthread_setprio`. Keep in mind that if one thread sets the priority of another
+thread to a value higher than its own, then that other thread, if it's runnable,
+preempts the thread calling `uthread_setprio`.
 
-In general, the *uthreads* assignment has been designed to behave like a
-system you are familiar with, *pthreads*. As such, it has functions to
-create, detach, and join threads. As with *pthreads*, if an undetached
-thread finishes executing, its cleanup should be deferred until a call
-to `uthread_join()` is made. Happily, since you are writing the scheduling mechanism, you know that a call to
-`uthread_cond_wait()` will not return randomly (as it might with
-*pthreads*).
+In general, the _uthreads_ assignment has been designed to behave like a system
+you are familiar with, _pthreads_. As such, it has functions to create, detach,
+and join threads. As with _pthreads_, if an undetached thread finishes
+executing, its cleanup should be deferred until a call to `uthread_join()` is
+made. Happily, since you are writing the scheduling mechanism, you know that a
+call to `uthread_cond_wait()` will not return randomly (as it might with
+_pthreads_).
 
-If you need a refresher on
-these subjects, please to consult the [readings and videos on threads](https://tulane.instructure.com/courses/2278871/pages/1-dot-6-threads).
+If you need a refresher on these subjects, please to consult the
+[readings and videos on threads](https://tulane.instructure.com/courses/2278871/pages/1-dot-6-threads).
 
-Thread Life Cycle Diagram
--------------------------
+## Thread Life Cycle Diagram
 
-| ![get_file_block image](figures/life_cycle_threads.png)
-|:--:|
-| Figure 1: Life cycle of a *uthread* |
+| ![get_file_block image](figures/life_cycle_threads.png) |:--:| | Figure 1:
+Life cycle of a _uthread_ |
 
 <!--
-| ![Life cycle of a uthread](https://github.com/brown-cs1690/handout/assets/40314253/2143f1e8-007f-436a-ae33-bf4af1e6fffc.png) | 
-|:--:| 
+| ![Life cycle of a uthread](https://github.com/brown-cs1690/handout/assets/40314253/2143f1e8-007f-436a-ae33-bf4af1e6fffc.png) |
+|:--:|
 | Figure 1: Life cycle of a *uthread* |
  <p align="center">
   <img src="https://user-images.githubusercontent.com/44309688/105413931-cc2c1e00-5c04-11eb-98ed-1841fa8fa777.png" alt="Life cycle of a uthread" height="400" />
 </p> -->
 
-Assumptions
------------
+## Assumptions
 
 A note on some of the assumptions that you may make when writing this
-assignment: *uthreads* will never have more than one thread running at
-any one time, but threads may be preempted (control can be randomly
-taken away from the thread that is running). Handling multiple CPUs (the
-ability to run more than one thread concurrently) is beyond the scope of
-this assignment. These simplifications allow you to forgo taking locks on global *uthreads*
-data structures if you do not call a function that might put the thread
-to sleep while modifying the data (and will not be preempted). This should greatly simplify writing
-all the code in this assignment.
+assignment: _uthreads_ will never have more than one thread running at any one
+time, but threads may be preempted (control can be randomly taken away from the
+thread that is running). Handling multiple CPUs (the ability to run more than
+one thread concurrently) is beyond the scope of this assignment. These
+simplifications allow you to forgo taking locks on global _uthreads_ data
+structures if you do not call a function that might put the thread to sleep
+while modifying the data (and will not be preempted). This should greatly
+simplify writing all the code in this assignment.
 
-Swapping Contexts
------------------
+## Swapping Contexts
 
-In *uthreads*, you will use `uthread_makecontext()` to create a machine
-context for a thread. When you want to change which thread is currently
-executing (i.e. in `uthread_switch`), you will need to call
-`getcontext` to save the context of the thread that has just called `uthread_switch`, and at some later point call `setcontext` to resume the context of the thread that is now to run. You might think of `getcontext` as saving its caller's registers, particularly including the stack pointer, and you might think of `setcontext` as restoring the registers of some thread that has recently saved them.
+In _uthreads_, you will use `uthread_makecontext()` to create a machine context
+for a thread. When you want to change which thread is currently executing
+(i.e. in `uthread_switch`), you will need to call `getcontext` to save the
+context of the thread that has just called `uthread_switch`, and at some later
+point call `setcontext` to resume the context of the thread that is now to run.
+You might think of `getcontext` as saving its caller's registers, particularly
+including the stack pointer, and you might think of `setcontext` as restoring
+the registers of some thread that has recently saved them.
 
-Note that when a thread is resumed via a call to `setcontext`, it resumes execution returning from its previous call to `getcontext`. We suggest using a local variable, declared `volatile int`, to help keep track of whether a thread has returned from `getcontext` immediately after calling it, or is it returning from it because of the `setcontext`. <!-- There is an example of this in the lecture slides.-->
+Note that when a thread is resumed via a call to `setcontext`, it resumes
+execution returning from its previous call to `getcontext`. We suggest using a
+local variable, declared `volatile int`, to help keep track of whether a thread
+has returned from `getcontext` immediately after calling it, or is it returning
+from it because of the `setcontext`.
+<!-- There is an example of this in the lecture slides.-->
 
-Time Slicing and Preemption
----------------------------
+## Time Slicing and Preemption
 
-Previous versions of *uthreads* only allowed for threads to be
-de-scheduled if they explicitly `yield`ed the processor. Most interfaces
-for threads do not work this way<sup>[1](#myfootnote1)</sup>; instead the execution of various
-processes are interleaved implicitly by the scheduler.
+Previous versions of _uthreads_ only allowed for threads to be de-scheduled if
+they explicitly `yield`ed the processor. Most interfaces for threads do not work
+this way<sup>[1](#myfootnote1)</sup>; instead the execution of various processes
+are interleaved implicitly by the scheduler.
 
-A common way of implementing this is by time slicing: each thread is
-granted a certain amount of time that it can run continuously. After
-this time is up, the thread is "preempted" (i.e. descheduled) and
-another thread allowed to run. This is typically implemented by
-scheduling a periodic timer interrupt, and yielding the processor in an
+A common way of implementing this is by time slicing: each thread is granted a
+certain amount of time that it can run continuously. After this time is up, the
+thread is "preempted" (i.e. descheduled) and another thread allowed to run. This
+is typically implemented by scheduling a periodic timer interrupt, and yielding
+the processor in an interrupt handler.
+
+You will use interval timers (see `setitimer`) and `SIGVTALRM` to simulate a
+timer interrupt; your signal handler `clock_interrupt` will simulate an
 interrupt handler.
 
-You will use interval timers (see `setitimer`) and `SIGVTALRM` to
-simulate a timer interrupt; your signal handler `clock_interrupt` will simulate an
-interrupt handler.
-
-<a name="myfootnote1">1</a>: And when they do, they often aren't called threads; more often,
-    they are called coroutines
+<a name="myfootnote1">1</a>: And when they do, they often aren't called threads;
+more often, they are called coroutines
 
 ### Dangers of Preemption
 
 Unfortunately, adding preemption to your code does not "just work." Some
-routines (think about mutexes) must run to completion without yielding
-the processor. Use the `uthread_nopreempt_on/off` functions which have already been written for you to maintain
-the correctness of key functions by disabling/enabling preemption.
-In general, it is safest to disable preemption for long as necessary within
-your functions (but don't forget to re-enable it before every `return`!).
-There may also be cases with nested preemption; we deal with this by letting
-each thread keep track of its own `no_preempt_count`.
+routines (think about mutexes) must run to completion without yielding the
+processor. Use the `uthread_nopreempt_on/off` functions which have already been
+written for you to maintain the correctness of key functions by
+disabling/enabling preemption. In general, it is safest to disable preemption
+for long as necessary within your functions (but don't forget to re-enable it
+before every `return`!). There may also be cases with nested preemption; we deal
+with this by letting each thread keep track of its own `no_preempt_count`.
 
-Dealing with Dead Threads: The Reaper
--------------------------------------
+## Dealing with Dead Threads: The Reaper
 
-As discussed in Doeppner's *Operating Systems in Depth*, section 4.1.3 "Processes and Threads", 
-the reaper thread is responsible for cleaning up the resources of unused threads. It is 
-important to note that the reaper does not clean up non-detached threads which have 
-exited but not yet been joined. In other words, either `uthread_join` or `uthread_detach` 
-must be called in order for those threads to be properly cleaned up. We have given you 
-a complete reaper as `reaper` in `uthread.c`. You should look at it to understand what 
-this means.
+As discussed in Doeppner's _Operating Systems in Depth_, section 4.1.3
+"Processes and Threads", the reaper thread is responsible for cleaning up the
+resources of unused threads. It is important to note that the reaper does not
+clean up non-detached threads which have exited but not yet been joined. In
+other words, either `uthread_join` or `uthread_detach` must be called in order
+for those threads to be properly cleaned up. We have given you a complete reaper
+as `reaper` in `uthread.c`. You should look at it to understand what this means.
 
-Error Reporting
----------------
+## Error Reporting
 
 As a rule, one should use the standard error types defined in `errno.h`
-(although it should not be necessary to include this file to use the
-values) and as mentioned in the *pthreads* `man` page. Following the POSIX
-specification, return the proper error value from the function, or '0' if
-no error occurs.  
+(although it should not be necessary to include this file to use the values) and
+as mentioned in the _pthreads_ `man` page. Following the POSIX specification,
+return the proper error value from the function, or '0' if no error occurs.
 
-Compiling and Testing
-=====================
+# Compiling and Testing
 
-Currently, it is not possible to take any (already compiled) program and
-have it use *uthreads* instead of *pthreads*. In order to use
-*uthreads*, you will need to add all of *uthreads*'s files to its
-project, modify it to use the *uthreads* API functions and recompile it.
+Currently, it is not possible to take any (already compiled) program and have it
+use _uthreads_ instead of _pthreads_. In order to use _uthreads_, you will need
+to add all of _uthreads_'s files to its project, modify it to use the _uthreads_
+API functions and recompile it.
 
-Debugging
----------
+## Debugging
 
-As always, use of `gdb` will make your life much easier when trying to
-get this assignment up and running. However, `gdb` can sometimes get
-confused in multithreaded programs, and may have trouble printing stack
-traces. If that happens, don't worry; it doesn't mean your code is
-broken. Also, since *uthreads* is built as a library, `gdb` won't find
-the symbols in it right away, so tell it to wait for the "future shared
-library to load". Note that gdb will not be able to differentiate between the 
-different uthreads. If you need a refresher on gdb, we have put together a short section that you can find [here](Debugging#prerequisites). 
+As always, use of `gdb` will make your life much easier when trying to get this
+assignment up and running. However, `gdb` can sometimes get confused in
+multithreaded programs, and may have trouble printing stack traces. If that
+happens, don't worry; it doesn't mean your code is broken. Also, since
+_uthreads_ is built as a library, `gdb` won't find the symbols in it right away,
+so tell it to wait for the "future shared library to load". Note that gdb will
+not be able to differentiate between the different uthreads. If you need a
+refresher on gdb, we have put together a short section that you can find
+[here](Debugging#prerequisites).
 
 <!--Here's a great little guide on how to use GDB to debug multi-threaded programs: [https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php](https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php)-->
 
-Test Code
----------
+## Test Code
 
-We can't stress enough how important test code is in an assignment like
-this. Without proper test code, finding bugs will be next to impossible.
-Make sure to test all sorts of situations with lots of threads at
-different priority levels. The `Makefile` included with the assignment
-will compile three interesting test programs which uses the *uthreads* functions:
+We can't stress enough how important test code is in an assignment like this.
+Without proper test code, finding bugs will be next to impossible. Make sure to
+test all sorts of situations with lots of threads at different priority levels.
+The `Makefile` included with the assignment will compile three interesting test
+programs which uses the _uthreads_ functions:
+
 - `test`
 - `non_preemptive_test`
 - `preemptive_test`
 
 `test` is a single program that extensively uses the basic functionality of your
 uthreads library. `non_preemptive_test` and `preemptive_test` are suites of unit
-tests which extensively test the behavior of your library. 
+tests which extensively test the behavior of your library.
 
-We recommend starting by running `./test` from the directory your *uthreads*
-library is in. The expected output is to first get "hello" from each 
-thread 10 times. Next, each thread will exit and be joined.
-**If it runs and exits cleanly, most of your basic**
-**functionality is working, but be sure to test other cases. You might find**
-**it helpful to write your own tests as you are writing code for this assignment.**
-**Feel free to add those tests to the test.c file!**
+We recommend starting by running `./test` from the directory your _uthreads_
+library is in. The expected output is to first get "hello" from each thread 10
+times. Next, each thread will exit and be joined. **If it runs and exits
+cleanly, most of your basic** **functionality is working, but be sure to test
+other cases. You might find** **it helpful to write your own tests as you are
+writing code for this assignment.** **Feel free to add those tests to the test.c
+file!**
 
-Once you have `./test` working, 
+Once you have `./test` working,
 
 | ![image](https://github.com/brown-cs1690/handout/assets/40314253/c9391fba-41a4-4e98-a2b9-5765cf39677e) |
-|:--:| 
-| Figure 2: Expected output from `./test` (1) |
+| :----------------------------------------------------------------------------------------------------: |
+|                              Figure 2: Expected output from `./test` (1)                               |
+
 ![image](https://github.com/brown-cs1690/handout/assets/40314253/1949cb1d-3b2c-470e-bfaf-1c70d1edbdb7)
 | Figure 3: Expected output from `./test` (2) |
 
-Judicious use of `assert()` will help you both understand your threads
-package and debug it. This is your first real systems-level coding
-project, and it is highly recommended that you assert a general sane
-state of the system whenever you enter a function. Thinking about what a
-"sane state" means should lead to a greater understanding of what is
-happening at any given time and what could go wrong.
+Judicious use of `assert()` will help you both understand your threads package
+and debug it. This is your first real systems-level coding project, and it is
+highly recommended that you assert a general sane state of the system whenever
+you enter a function. Thinking about what a "sane state" means should lead to a
+greater understanding of what is happening at any given time and what could go
+wrong.
 
-After you have `test` working, then you can more extensively test your
-libary using the test suites `non_preemptive_test` and `preemptive_test`.
+After you have `test` working, then you can more extensively test your libary
+using the test suites `non_preemptive_test` and `preemptive_test`.
 
 `non_preemptive_test` has 11 tests (0-10). You can run any individual one by:
 
@@ -337,15 +373,14 @@ e.g,
 
 `$ ./non_preemptive_test 0`
 
-Test 8, "thread bomb" is not working and can not be run (its option is
-commented out, see the source, function `mainthread()`) 
+Test 8, "thread bomb" is not working and can not be run (its option is commented
+out, see the source, function `mainthread()`)
 
 Likewise, `preemptive_test` has 7 tests (0-6), all of which work.
 
-These tests are the tests that are run on gradescope so once you know 
-that once you can cleanly execute `test` and pass all the tests in 
-`non_preemptive_test` and `preemptive_test`, then  you will earn all 
-the points for this assignment.
+These tests are the tests that are run on gradescope so once you know that once
+you can cleanly execute `test` and pass all the tests in `non_preemptive_test`
+and `preemptive_test`, then you will earn all the points for this assignment.
 
 <!-- A caveat though: if
 you have an `assert` that fails in `uthread_yield()`, your program will
@@ -365,8 +400,13 @@ however, `write()` depends on `uthread_yield` and calling it may cause
 your program to fail if the scheduler isn't yet fully functional. In
 such a situation you will need to use `gdb` to debug your program. -->
 
-Handing In
-==========
+# Handing In
 
-To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. 
-Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the `cmps6770_reformat` script to improve the format of your code, but you will not be graded on style (`./cmps6770_reformat *.c *.h`). If you get the following error: `-bash: ./cmps6770_reformat: /bin/bash^M: bad interpreter: No such file or directory`, running `dos2unix cmps6770_reformat` should resolve it.
+To hand in your project please refer to the
+[[Github and Gradescope guide|Github-and-Gradescope]]. Remember to include a
+README that briefly describes any important design decisions you made and
+mentions known bugs! You can use the `cmps6770_reformat` script to improve the
+format of your code, but you will not be graded on style
+(`./cmps6770_reformat *.c *.h`). If you get the following error:
+`-bash: ./cmps6770_reformat: /bin/bash^M: bad interpreter: No such file or directory`,
+running `dos2unix cmps6770_reformat` should resolve it.
