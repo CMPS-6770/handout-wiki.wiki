@@ -1,7 +1,7 @@
 # Drivers
 
-The deadline for Drivers is **Tuesday, February 20th**. We will have a Procs +
-Drivers milestone checkin meeting in class on **Wednesday, February 21st**.
+The deadline for Drivers is **Tuesday, March 12th**. We will have a Procs +
+Drivers milestone checkin meeting in class on **Wednesday, March 13th**.
 
 ## 4.1 Introduction
 
