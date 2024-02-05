@@ -1,7 +1,7 @@
 Welcome to the handout wiki!
 
 **Guides for setting up:** 
-1. [[Developing Locally Guide]] 
+1. [[Development Guide]] 
 2. [[Github and Gradescope]]
 
 ### Introduction  
