@@ -7,7 +7,7 @@ Here are the options for development in this course:
 3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. Run the following command to do so:
 
 ```
-sudo apt-get install python2.7 python-minimal cscope nasm make build-essential grub2-common qemu xorriso genisoimage xterm gdb -y
+sudo apt-get install python2.7 python2-minimal python-minimal cscope nasm make build-essential grub2-common qemu-system-x86 xorriso genisoimage xterm gdb mtools  -y
 ```
 If a package that is being installed is not available, please make a post on Piazza! 
 
