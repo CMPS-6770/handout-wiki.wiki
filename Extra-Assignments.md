@@ -203,22 +203,16 @@ The current Weenix scheduler is rather primitive as it has no sense of
 priorities and makes no attempt to do any “clever” scheduling; it is
 purely first come first serve. Here are some helpful suggestions:
 
--   Professor Doeppner’s lecture (only available to Brown students) on
-    scheduling contains plenty of information on different scheduling
-    algorithms (you might also check the textbook).
+- [OSTEP](https://pages.cs.wisc.edu/~remzi/OSTEP/) Chapters 7-8.
 
--   The CS167 students implement a slightly more advanced scheduler for
-    their threading library assignment. You might be able to get some
-    inspiration from that handout or the support code.
+- In the uthreads assignment, you implemented slightly more advanced scheduler.
+  You might be able to get some inspiration from your implementation.
 
--   If you decide to pursue user space preemption you might be able to
-    tie it in nicely with a more advanced scheduler (e.g. threads which
-    have been running for a long time and keep getting preempted should
-    get a lower priority than threads which have just recently woken up
-    after being asleep. As described in the lectures on scheduling, this
-    can help because the long running programs tend to be background
-    processes, while things which have just woken up are probably user
-    processes which just received input).
+- If you decide to pursue user space preemption you might be able to tie it in
+  nicely with a more advanced scheduler like the MLFQ (OSTEP Ch. 8) (e.g.
+  threads which have been running for a long time and keep getting preempted
+  should get a lower priority than threads which have just recently woken up
+  after being asleep.)
 
 Most of these have not been implemented yet, but a simplistic O(1)
 scheduler has been implemented in the past with interesting results. The
