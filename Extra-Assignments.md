@@ -203,10 +203,13 @@ The current Weenix scheduler is rather primitive as it has no sense of
 priorities and makes no attempt to do any “clever” scheduling; it is
 purely first come first serve. Here are some helpful suggestions:
 
-- [OSTEP](https://pages.cs.wisc.edu/~remzi/OSTEP/) Chapters 7-8.
+- See [OSTEP](https://pages.cs.wisc.edu/~remzi/OSTEP/) Chapters 7 for
+  a detailed discussion of scheduling basics and metrics for evaluation
+  and consideration. 
 
 - In the uthreads assignment, you implemented slightly more advanced scheduler.
-  You might be able to get some inspiration from your implementation.
+  You might be able to get some inspiration from your implementation. This
+  is a decent starting point for adding priorities.
 
 - If you decide to pursue user space preemption you might be able to tie it in
   nicely with a more advanced scheduler like the MLFQ (OSTEP Ch. 8) (e.g.
