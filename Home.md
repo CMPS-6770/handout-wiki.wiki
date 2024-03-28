@@ -1,14 +1,14 @@
 Welcome to the handout wiki!
 
-**Guides for setting up:** 
+### Guides for setting up 
 1. [[Development Guide]] 
 2. [[Github and Gradescope]]
 
-**Threads Assignments:**
+### Threads Assignments
 1. [[uthreads]]
 2. [[mthreads]]
 
-### Introduction  
+### Introduction to Weenix 
 * [[Weenix Operating System]]
 * [[Project Management]]
 * [[Getting Started with Weenix]]
