@@ -1,5 +1,5 @@
 # Files and Memory Wiki
-This wiki page is used to offer a big picture of the file and memory system of Weenix and help tie all of the different pieces of the memory subsystem of Weenix together. This is still very much a living document, so if there is anything that you feel that is missing or could be better clarified, please do not hesitate to post on EdStem. 
+This wiki page is used to offer a big picture of the file and memory system of Weenix and help tie all of the different pieces of the memory subsystem of Weenix together. This is still very much a living document, so if there is anything that you feel that is missing or could be better clarified, please do not hesitate to post on piazza. 
 
 ## VFS 
 ### Vnodes and Files 
@@ -101,7 +101,7 @@ Here is an example call stack when `s5fs_get_file_block` is called:
 
 ![get_file_block image](figures/get_file_block.jpg)
 
-## VM (1690/2670 only)
+## VM <!--- (1690/2670 only) --->
 
 ### Vmareas and Memory Objects
 
