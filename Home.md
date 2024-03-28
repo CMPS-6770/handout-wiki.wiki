@@ -1,22 +1,24 @@
 Welcome to the handout wiki!
 
 **Guides for setting up:** 
-1. [[Development Guide]] 
+1. [[Developing Locally Guide]] 
 2. [[Github and Gradescope]]
+
+**Threads Assignments:**
+1. [[uthreads]]
+2. [[mthreads]]
 
 ### Introduction  
 * [[Weenix Operating System]]
 * [[Project Management]]
 * [[Getting Started with Weenix]]
 
-### Assignments
-1.  [[uthreads]]
-2.  [[Processes and Threads]]
-3.  [[mthreads]]
-4.  [[Drivers]]
-5.  [[Virtual File System]]
-6.  [[System V File System]]
-7.  [[VM]]
+### Weenix Assignments
+1.  [[Processes and Threads]]
+2.  [[Drivers]]
+3.  [[Virtual File System]]
+4.  [[System V File System]]
+5.  [[VM]]
 
 ### Appendices
 
