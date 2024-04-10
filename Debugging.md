@@ -194,7 +194,7 @@ Note that `printf()` is one of them, so you might want to use `gdb` to
 debug instead of printing out messages to tell you when certain events
 happen.
 
-### Debugging Ref Counts [only for CS1670]
+### Debugging Ref Counts
 
 During VFS, you'll likely come across ref counting errors, where
 either objects have too many references (and can never be cleaned up) or
