@@ -214,7 +214,8 @@ page frame’s `pf_addr` field. If the call to `mobj_get_pframe()` requests a pa
 frame for writing to, the returned page frame will be marked so that it will be
 cleaned (the changes will be written back to disk) later. The cleaning process
 uses callbacks in the disk’s memory object to write the data back to disk.
-Importantly, `mobj_get_pframe()` returns with the requested page frame's mutex
+
+> Importantly, `mobj_get_pframe()` returns with the requested page frame's mutex
 locked so don't forget to call `pframe_release()` once you're finished using it
 to unlock the page frame again. **Note that you will not need to call
 `mobj_get_pframe` directly in your implementation, instead you will be calling
