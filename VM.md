@@ -386,7 +386,7 @@ be able to create data and text in user land and execute it. This is an
 order of magnitude more difficult than creating kernel-mode threads as
 you have in past assignments. Thankfully most of the gory details have
 been taken care of for you (take a look at `kernel/api/elf32.c` and
-`user/ld-weenix/` if you are a masochist).
+`user/lib/ld-weenix/` if you are a masochist).
 
 ### Userland Tests
 
