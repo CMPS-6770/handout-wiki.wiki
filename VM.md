@@ -75,6 +75,9 @@ section of the assignment, off-by-one bugs are extremely common and
 become very difficult to track down later on, so unit-testing this code
 is a good idea.
 
+> For example, be careful when using `vmarea`'s `vma_end` which is exclusive.
+> [Files and Memory Wiki: vmareas](files-and-memory-wiki#vmareas-and-memory-objects)
+
 ## Page Fault Handler
 
 After your memory maps are working, you will need a way to actually load
