@@ -317,8 +317,8 @@ much more sophisticated form of memory object called a shadow object to
 implement `fork()`. These will be used to implement copy-on-write for
 privately-mapped blocks that are accessed after forking. Because of how
 involved shadow objects must be, you should refer to *Operating Systems in
-Depth*, section 7.3.3, for more general information about how and why they are
-used. The rest of this section will only cover how to implement them in
+Depth*, sections 7.3.3 - 7.3.4, for more general information about how and why
+they are used. The rest of this section will only cover how to implement them in
 Weenix.
 
 To implement shadow objects, it will be extremely helpful to understand
