@@ -30,7 +30,7 @@ been using them so far.
 
 For additional wiki information, also see the [[Files and Memory Wiki]]. 
 
-Finally, use the FAQ on [Piazza](https://piazza.com/class/lmt96i1rrk576o).
+Finally, as always, use [Piazza](https://piazza.com/class/lmt96i1rrk576o).
 
 ## Virtual Memory Maps
 
